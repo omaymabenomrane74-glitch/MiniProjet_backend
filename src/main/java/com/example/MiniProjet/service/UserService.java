@@ -1,12 +1,12 @@
 package com.example.MiniProjet.service;
 
-import com.example.MiniProjet.exception.ResourceNotFoundException;
 import com.example.MiniProjet.model.User;
 import com.example.MiniProjet.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -19,8 +19,9 @@ public class UserService {
     }
 
     public void deleteUser(Long id) {
-        if (!userRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Utilisateur introuvable avec l'ID: " + id);
+        Optional<User> user = userRepository.findById(id);
+        if (user.isEmpty()) {
+            throw new RuntimeException("Utilisateur non trouvé avec ID : " + id);
         }
         userRepository.deleteById(id);
     }
